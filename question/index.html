@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class Party - Web Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      width: 1360px;
+      height: 650px;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+      background: linear-gradient(to top right, #ff49ffd3, #43daeeec);
+    }
+
+    .balloon {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150%);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleAnim 3s infinite ease-in-out;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        transform: scale(0.5) translateY(0);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.2) translateY(-10px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.5) translateY(0);
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Content -->
+  <div class="w-full h-full flex flex-col items-center justify-center relative z-10 text-center px-4">
+    <h1 class="text-6xl font-extrabold text-red-600 drop-shadow-lg animate-bounce mb-4">
+      🎉 Web Design and Development Level-3 🎉
+    </h1>
+    <h2 class="text-5xl font-semibold text-blue-600 mb-6">
+       Batch-4
+    </h2>
+    <p class="text-3xl text-white-700 max-w-xl mx-auto">
+      Welcome to our class party! Let’s celebrate creativity, code, and friendship. 🥳
+    </p>
+  </div>
+
+  <!-- Balloons container -->
+  <div id="balloon-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+  <!-- Sparkles -->
+  <div id="sparkle-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+  <!-- JavaScript -->
+  <script>
+    const balloonContainer = document.getElementById('balloon-container');
+    const sparkleContainer = document.getElementById('sparkle-container');
+    const balloonEmojis = ['🎈','🎉','🎊','🎈','💕','💖','✨','🎇','🎆','🎁','🎭','🍀','🍗'];
+
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.innerText = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+      balloon.style.left = Math.random() * 1300 + 'px';
+      balloon.style.fontSize = Math.random() * 40 + 30 + 'px';
+      balloon.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      balloonContainer.appendChild(balloon);
+
+      // Remove balloon after animation ends
+      setTimeout(() => {
+        balloon.remove();
+      }, 10000);
+    }
+
+    function createSparkle() {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.left = Math.random() * 1360 + 'px';
+      sparkle.style.top = Math.random() * 650 + 'px';
+      sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      sparkleContainer.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, 4000);
+    }
+
+    // Generate balloons & sparkles continuously
+    setInterval(createBalloon, 800);
+    setInterval(createSparkle, 200);
+  </script>
+
+</body>
+</html>
